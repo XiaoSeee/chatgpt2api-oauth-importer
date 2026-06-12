@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth 导入器</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>OAuth 导入器</h1>
+        <p id="runtimeText">未运行</p>
+      </div>
+      <button id="refreshBtn" class="icon-button" type="button" title="刷新状态">刷新</button>
+    </header>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>配置</h2>
+        <span id="saveState" class="muted">未保存</span>
+      </div>
+      <label>
+        <span>chatgpt2api 地址</span>
+        <input id="hostInput" type="url" placeholder="http://127.0.0.1:8000">
+      </label>
+      <label>
+        <span>管理员 Key</span>
+        <input id="keyInput" type="password" autocomplete="off" placeholder="Bearer 使用的管理员 Key">
+      </label>
+      <label>
+        <span>Temp API</span>
+        <input id="tempApiInput" type="url" placeholder="https://temp.example.com">
+      </label>
+      <label>
+        <span>Temp Admin Auth</span>
+        <input id="tempAuthInput" type="password" autocomplete="off" placeholder="x-admin-auth 管理员密码">
+      </label>
+      <label>
+        <span>Temp Custom Auth（可选）</span>
+        <input id="tempCustomAuthInput" type="password" autocomplete="off" placeholder="启用私有站点密码时填写 x-custom-auth">
+      </label>
+      <label>
+        <span>账户密码</span>
+        <input id="passwordInput" type="password" autocomplete="off" placeholder="OpenAI 登录密码">
+      </label>
+      <label>
+        <span>邮箱池</span>
+        <textarea id="emailsInput" rows="7" placeholder="一行一个邮箱"></textarea>
+      </label>
+      <div class="button-row">
+        <button id="saveBtn" type="button">保存配置</button>
+        <button id="testHostBtn" type="button" class="secondary">测试 chatgpt2api</button>
+        <button id="testTempBtn" type="button" class="secondary">测试 Temp Email</button>
+      </div>
+      <div id="summaryBar" class="summary"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>运行</h2>
+        <span id="currentEmail" class="muted">当前邮箱：-</span>
+      </div>
+      <div class="button-grid">
+        <button id="startBtn" type="button">开始</button>
+        <button id="stopBtn" type="button" class="danger">停止</button>
+        <button id="retryBtn" type="button" class="secondary">重跑失败邮箱</button>
+        <button id="resetBtn" type="button" class="secondary">重置状态</button>
+      </div>
+      <div id="steps" class="steps"></div>
+    </section>
+
+    <section class="panel logs-panel">
+      <div class="section-title">
+        <h2>日志</h2>
+        <button id="clearLogsBtn" type="button" class="text-button">清空日志</button>
+      </div>
+      <div id="logs" class="logs"></div>
+    </section>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

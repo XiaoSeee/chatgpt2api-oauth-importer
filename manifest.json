@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "chatgpt2api OAuth Importer",
+  "description": "批量登录 OpenAI OAuth 并把账号导入 chatgpt2api。",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "OAuth 导入器"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "cookies",
+    "tabs",
+    "webNavigation",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://auth.openai.com/*",
+        "https://auth0.openai.com/*",
+        "https://accounts.openai.com/*",
+        "https://platform.openai.com/*"
+      ],
+      "js": [
+        "content/openai-auth.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

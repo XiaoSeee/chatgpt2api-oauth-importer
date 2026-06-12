@@ -1,0 +1,10 @@
+{
+  "name": "chatgpt2api-oauth-importer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "用于批量导入 OpenAI OAuth 账号到 chatgpt2api 的 Chrome MV3 扩展。",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {}
+}
